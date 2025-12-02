@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decentralized Scheduling DApp</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Decentralized Scheduling DApp</h1>
+
+        <!-- Connecting the wallet -->
+        <div id="connectWalletMessage" class="wallet-message">
+            <p>Please connect to your MetaMask wallet...</p>
+            <button id="connectWalletBtn">Connect Wallet</button>
+        </div>
+
+        <!-- The DApp Content (Hidden Until Wallet is Connected) -->
+        <div id="appContent" style="display: none;">
+            <!-- Show All Meetings on the top of the page -->
+            <div>
+                <h2>All Meetings</h2>
+                <button id="getAllMeetingsBtn">Show All Existing Meetings</button>
+                <table id="meetingsTable" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>ID No</th>
+                            <th>Meeting Title</th>
+                        </tr>
+                    </thead>
+                    <tbody id="meetingsTableBody"></tbody>
+                </table>
+            </div>
+
+            <!-- Create Meeting -->
+            <div>
+                <h2>Create Meeting</h2>
+                <input type="text" id="meetingTitle" placeholder="Give your meeting a title!">
+                <button id="createMeetingBtn">Create Meeting</button>
+            </div>
+
+            <!-- Vote for a Meeting -->
+            <div>
+                <h2>Schedule a Meeting</h2>
+                <input type="number" id="meetingIdToVote" placeholder="Enter the Meeting ID you want to schedule">
+                <button id="voteBtn">Vote for a meeting</button>
+            </div>
+
+            <!-- Check Meeting Status -->
+            <div>
+                <h2>Check Meeting Status</h2>
+                <input type="number" id="meetingIdToCheck" placeholder="Enter the Meeting ID to check its status">
+                <button id="checkMeetingBtn">Check Status</button>
+            </div>
+
+            <!-- Status Message -->
+            <div id="statusMessage"></div>
+        </div>
+    </div>
+
+    <!-- Web3 Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/web3/1.6.1/web3.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
